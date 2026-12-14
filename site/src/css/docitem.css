@@ -416,3 +416,14 @@
   align-items: center;
   gap: 0.5rem;
 }
+
+/* The sandbox PHR app's download, with room before the text that follows it. */
+.phr-app-download {
+  max-width: 100%;
+  margin-bottom: 1.25rem;
+  white-space: normal;
+}
+
+.phr-app-download svg {
+  flex: 0 0 auto;
+}

@@ -3,7 +3,7 @@ import Link from '@docusaurus/Link';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import ThemedImage from '@theme/ThemedImage';
 import NavbarColorModeToggle from '@theme/Navbar/ColorModeToggle';
-import {Check, ChevronDown, House, MoreHorizontal, Sparkles} from 'lucide-react';
+import {Check, ChevronDown, House, MoreHorizontal, Smartphone, Sparkles} from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -21,6 +21,7 @@ import {
   useRoutePath,
 } from '@site/src/config/navigation';
 import {sandboxLinks} from '@site/src/data/sandboxLinks';
+import {phrSandboxApp} from '@site/src/data/phrSandboxApp';
 import {useHistory} from '@docusaurus/router';
 import {
   Tooltip,
@@ -60,6 +61,13 @@ function SandboxMark() {
       <path d="M9.2 6.4 6.4 8.2l2.8 1.8M14.8 6.4l2.8 1.8-2.8 1.8M13.4 5.3l-2.8 6" />
     </svg>
   );
+}
+
+const PHR_APP_LABEL = 'Download the PHR sandbox app for Android';
+
+/** The PHR app talks to HIE-CM, so only that gateway's pages offer it. */
+function offersPhrApp(pathname: string) {
+  return (activePlatform(pathname) ?? platforms[0]).id === 'hiecm';
 }
 
 /**
@@ -157,6 +165,7 @@ function LandingBar() {
  * or shrinking them under the size a thumb can hit.
  */
 function OverflowMenu() {
+  const pathname = useRoutePath();
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
@@ -195,6 +204,14 @@ function OverflowMenu() {
             ABDM sandbox
           </a>
         </DropdownMenuItem>
+        {offersPhrApp(pathname) ? (
+          <DropdownMenuItem asChild>
+            <a href={phrSandboxApp.url} aria-label={PHR_APP_LABEL}>
+              <Smartphone className="size-4" aria-hidden="true" />
+              PHR sandbox app
+            </a>
+          </DropdownMenuItem>
+        ) : null}
       </DropdownMenuContent>
     </DropdownMenu>
   );
@@ -252,6 +269,19 @@ export default function TopBar() {
             </TooltipTrigger>
             <TooltipContent>ABDM sandbox</TooltipContent>
           </Tooltip>
+          {offersPhrApp(pathname) ? (
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <a
+                  className="topbar-action topbar-action--icon"
+                  href={phrSandboxApp.url}
+                  aria-label={PHR_APP_LABEL}>
+                  <Smartphone className="size-5" aria-hidden="true" />
+                </a>
+              </TooltipTrigger>
+              <TooltipContent>{PHR_APP_LABEL}</TooltipContent>
+            </Tooltip>
+          ) : null}
         </TooltipProvider>
       </div>
 
