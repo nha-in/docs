@@ -11,6 +11,7 @@ sidebar_class_name: sidebar-icon sidebar-icon--contact-round
 ---
 
 import ApiLinks from '@site/src/components/docs/ApiLinks';
+import PhrAppDownload from '@site/src/components/docs/PhrAppDownload';
 
 # P1 Registration and login
 
@@ -30,6 +31,23 @@ and how it maintains the account afterwards.
 - Every login route is mandatory.
 - Fetch the PHR public key first. It is not the ABHA service's key.
 - A user can hold several ABHA addresses but only one ABHA number.
+
+## Try the sandbox app
+
+ABHA Sbx is the ABHA app connected to the sandbox. Install it to see the
+patient's side of the flows you are building.
+
+<PhrAppDownload />
+
+1. Open the downloaded file on a phone running Android 7.0 or later.
+2. If Android asks, allow your browser to install apps. The file does not come
+   from the Play Store.
+3. Open **ABHA Sbx** and register.
+
+To use it on the web instead, open the
+[PHR sandbox web app](https://phrsbx.abdm.gov.in/phr/v3/) in your browser.
+
+Use both for testing only. Do not add real health records.
 
 ## What you build
 
